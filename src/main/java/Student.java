@@ -8,11 +8,13 @@ public class Student {
         Name = name;
         Age = age;
         Date = date;
+        AlbumNumber = albumNumber;
     }
 
     public String GetName() {return Name;}
     public int GetAge() {return Age;}
     public String GetDate() {return Date;}
+    public String GetAlbumNumber() { return AlbumNumber;}
 
     public String ToString() {
         return Name + " " + Integer.toString(Age) + " " + Date;

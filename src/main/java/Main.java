@@ -58,13 +58,14 @@ class Main {
     }
 
     public static void exercise1() throws IOException, WrongStudentName {
+        var albumNumber = ReadAlbumNumber();
         var name = ReadName();
         System.out.println("Podaj wiek: ");
         var age = scan.nextInt();
         scan.nextLine();
         System.out.println("Podaj datę urodzenia DD-MM-YYYY");
         var date = scan.nextLine();
-        (new Service()).addStudent(new Student(name, age, date));
+        (new Service()).addStudent(new Student(...));
     }
 
     public static void exercise2() throws IOException {
@@ -78,12 +79,16 @@ class Main {
         scan.nextLine();
         System.out.println("Podaj imię: ");
         var name = scan.nextLine();
-        var wanted = (new Service()).findStudentByName(name);
+        var wanted = (new Service()).findStudentByAlbumNumber(albumNumber);
         if(wanted == null)
             System.out.println("Nie znaleziono...");
         else {
             System.out.println("Znaleziono: ");
             System.out.println(wanted.ToString());
         }
+    }
+    public static String ReadAlbumNumber() {
+        System.out.println("Podaj numer albumu: ");
+        return scan.nextLine().trim();
     }
 }
