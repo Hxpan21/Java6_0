@@ -65,7 +65,7 @@ class Main {
         scan.nextLine();
         System.out.println("Podaj datę urodzenia DD-MM-YYYY");
         var date = scan.nextLine();
-        (new Service()).addStudent(new Student(...));
+        (new Service()).addStudent(new Student(name, age, date, albumNumber));
     }
 
     public static void exercise2() throws IOException {
