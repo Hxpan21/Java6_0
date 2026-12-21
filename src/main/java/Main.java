@@ -15,25 +15,33 @@ Poniższe zadania będą się sprowadzały do modyfikacji bazowego kodu. Proces 
 import java.io.IOException;
 import java.util.Scanner;
 
-class WrongStudentName extends Exception { }
-
-class Main {
-    public static Scanner scan = new Scanner(System.in);
+public class Main {
+    private static final Scanner scan = new Scanner(System.in);
 
     public static void main(String[] args) {
-        while(true) {
+        while (true) {
             try {
-                int ex = menu();
-                switch(ex) {
-                    case 1: exercise1(); break;
-                    case 2: exercise2(); break;
-                    case 3: exercise3(); break;
-                    default: return;
+                int choice = menu();
+                switch (choice) {
+                    case 1:
+                        exercise1();
+                        break;
+                    case 2:
+                        exercise2();
+                        break;
+                    case 3:
+                        exercise3();
+                        break;
+                    case 0:
+                        return;
+                    default:
+                        System.out.println("Nieznana opcja.");
+                        break;
                 }
-            } catch(IOException e) {
-
-            } catch(WrongStudentName e) {
-                System.out.println("Błędne imię studenta!");
+            } catch (IOException e) {
+                System.out.println("Błąd wejścia/wyjścia: " + e.getMessage());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Niepoprawne dane: " + e.getMessage());
             }
         }
     }
@@ -42,51 +50,55 @@ class Main {
         System.out.println("Wciśnij:");
         System.out.println("1 - aby dodać studenta");
         System.out.println("2 - aby wypisać wszystkich studentów");
-        System.out.println("3 - aby wyszukać studenta po imieniu");
+        System.out.println("3 - aby wyszukać studenta po numerze albumu");
         System.out.println("0 - aby wyjść z programu");
-        return scan.nextInt();
-    }
-
-    public static String ReadName() throws WrongStudentName {
+        int choice = scan.nextInt();
         scan.nextLine();
-        System.out.println("Podaj imię: ");
-        String name = scan.nextLine();
-        if(name.contains(" "))
-            throw new WrongStudentName();
-
-        return name;
+        return choice;
     }
 
-    public static void exercise1() throws IOException, WrongStudentName {
-        var albumNumber = ReadAlbumNumber();
-        var name = ReadName();
+    public static void exercise1() throws IOException {
+        String albumNumber = ReadAlbumNumber();
+        String name = ReadName();
+
         System.out.println("Podaj wiek: ");
-        var age = scan.nextInt();
+        int age = scan.nextInt();
         scan.nextLine();
+
         System.out.println("Podaj datę urodzenia DD-MM-YYYY");
-        var date = scan.nextLine();
+        String date = scan.nextLine();
+
         (new Service()).addStudent(new Student(name, age, date, albumNumber));
     }
 
     public static void exercise2() throws IOException {
         var students = (new Service()).getStudents();
-        for(Student current : students) {
+        for (Student current : students) {
             System.out.println(current.ToString());
         }
     }
 
     public static void exercise3() throws IOException {
-        scan.nextLine();
-        System.out.println("Podaj imię: ");
-        var name = scan.nextLine();
+        String albumNumber = ReadAlbumNumber();
         var wanted = (new Service()).findStudentByAlbumNumber(albumNumber);
-        if(wanted == null)
+
+        if (wanted == null) {
             System.out.println("Nie znaleziono...");
-        else {
+        } else {
             System.out.println("Znaleziono: ");
             System.out.println(wanted.ToString());
         }
     }
+
+    public static String ReadName() {
+        System.out.println("Podaj imię: ");
+        String name = scan.nextLine().trim();
+        if (name.isEmpty() || name.contains(" ")) {
+            throw new IllegalArgumentException("Niepoprawne imię studenta.");
+        }
+        return name;
+    }
+
     public static String ReadAlbumNumber() {
         System.out.println("Podaj numer albumu: ");
         return scan.nextLine().trim();
